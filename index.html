@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature mail ZivRank</title>
+<style>
+@font-face{font-family:"Sora";src:url("src/sora.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;background:#0A0A28;color:#fff;-webkit-font-smoothing:antialiased}
+.haut{padding:28px 36px 0;display:flex;align-items:baseline;gap:14px}
+.zr{font-family:"Sora";font-weight:800;font-size:22px;display:inline-flex;align-items:baseline}
+.zr i{display:inline-block;width:.73em;height:.73em;margin-right:.04em;background:url("src/zivrank-z.svg") center/100% 100% no-repeat}
+.haut span.t{color:#A99BFF;font-size:14px}
+.grille{display:grid;grid-template-columns:340px 1fr;gap:28px;padding:22px 36px 40px;align-items:start}
+.carte{background:linear-gradient(170deg,rgba(124,92,252,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#A99BFF;margin:0 0 14px;font-weight:600}
+label{display:block;font-size:12px;color:#C9C3F5;margin:12px 0 5px}
+input,select{width:100%;background:rgba(10,10,40,.7);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:9px 11px;font-size:13.5px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:#7C5CFC;box-shadow:0 0 0 3px rgba(124,92,252,.3)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coche{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px;color:#E4E0FF}
+.coche input{width:auto}
+.feuille{background:#fff;border-radius:14px;padding:28px 30px 32px;color:#202124}
+.mail-tete{font:13px Arial,sans-serif;color:#5f6368;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:18px}
+.mail-corps{font:14px Arial,sans-serif;color:#202124;line-height:1.5;margin-bottom:6px}
+.sep{color:#888;font:13px Arial;margin:14px 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;color:#fff;
+  background:radial-gradient(120% 140% at 20% 0%,rgba(150,128,255,.45),transparent 55%),linear-gradient(180deg,#2E2278,#0C0A28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.2),0 0 18px rgba(124,92,252,.4)}
+button.principal{background:linear-gradient(135deg,#00C2FF,#7C5CFC 55%,#FF5CA8);box-shadow:0 0 22px rgba(124,92,252,.55)}
+button:active{transform:translateY(1px)}
+.alerte{margin-top:14px;font-size:13px;line-height:1.5;border-radius:12px;padding:11px 14px;background:rgba(255,92,168,.12);border:1px solid rgba(255,92,168,.35);color:#FFD3E6}
+.alerte.ok{background:rgba(0,194,255,.1);border-color:rgba(0,194,255,.35);color:#CDEFFF}
+.etapes{font-size:13.5px;line-height:1.65;color:#DCD7FF;margin:0;padding-left:20px}
+.etapes b{color:#fff}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#fff;color:#0A0A28;font-weight:600;padding:11px 18px;border-radius:999px;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+textarea{width:100%;height:120px;margin-top:10px;background:#05051a;color:#bfb6ff;border:1px solid rgba(255,255,255,.12);border-radius:10px;font:11px ui-monospace,Menlo,monospace;padding:10px;display:none}
+.sombre .feuille{background:#1f1f1f}
+.sombre .mail-corps,.sombre .mail-tete{color:#e8eaed;border-color:#333}
+</style>
+</head>
+<body>
+<div class="haut"><span class="zr"><i></i>ivrank</span><span class="t">Générateur de signature mail · Gmail</span></div>
+
+<div class="grille">
+  <!-- ======== Réglages ======== -->
+  <div class="carte">
+    <h2>Réglages</h2>
+    <label>Membre de l’équipe</label><select id="membre"></select>
+    <div class="deux">
+      <div><label>Prénom Nom</label><input id="nom" value="Samuel Journo"></div>
+      <div><label>Poste</label><input id="poste" value="COO & Co-founder"></div>
+    </div>
+    <label>Téléphone (affiché)</label><input id="tel" value="+33 7 66 78 58 98">
+    <label>E-mail</label><input id="mail" value="samuel@zivrank.com">
+    <div class="deux">
+      <div><label>Site (affiché)</label><input id="site" value="zivrank.com"></div>
+      <div><label>Société</label><input id="societe" value="ZivRank"></div>
+    </div>
+    <label>Profil LinkedIn</label><input id="linkedin" value="https://www.linkedin.com/in/samueljourno9/">
+    <label>Lien de prise de rendez-vous</label><input id="rdv" value="https://calendly.com/samuel-zivrank/30min">
+    <div class="deux">
+      <div><label>Bannière</label><select id="banniere"><option value="fr">Française</option><option value="en">Anglaise</option><option value="">Aucune</option></select></div>
+      <div><label>Clic sur la bannière</label><select id="cible"><option value="rdv">Rendez-vous</option><option value="site">Site</option></select></div>
+    </div>
+    <label class="coche"><input type="checkbox" id="photoOn" checked> Afficher la photo</label>
+    <label>Photo (prénom dans l’équipe, ou adresse https d’une image carrée)</label><input id="photo" value="samuel">
+    <label>Adresse des images (vide = automatique)</label>
+    <input id="base" placeholder="automatique" value="">
+    <div id="etatBase" class="alerte"></div>
+  </div>
+
+  <!-- ======== Aperçu ======== -->
+  <div>
+    <div class="feuille" id="feuille">
+      <div class="mail-tete">À : client@exemple.fr &nbsp;·&nbsp; Objet : Votre visibilité dans les réponses des IA</div>
+      <div class="mail-corps">Bonjour Claire,<br><br>Comme convenu, je vous envoie le diagnostic en pièce jointe.<br><br>Bien à vous,</div>
+      <div class="sep">--</div>
+      <div id="apercu"></div>
+    </div>
+    <div class="actions">
+      <button class="principal" id="copier">Copier la signature</button>
+      <button id="voirHtml">Voir le code HTML</button>
+      <button id="theme">Aperçu en mode sombre</button>
+    </div>
+    <textarea id="code" readonly></textarea>
+    <div class="carte" style="margin-top:22px">
+      <h2>Installer dans Gmail</h2>
+      <ol class="etapes">
+        <li>Clique sur <b>Copier la signature</b>.</li>
+        <li>Gmail → roue dentée → <b>Voir tous les paramètres</b> → onglet <b>Général</b> → <b>Signature</b>.</li>
+        <li><b>Créer</b> (ou ouvre la tienne), clique dans le cadre et colle (<b>⌘V</b>).</li>
+        <li>Dans « Signature par défaut », choisis-la pour <b>Nouveaux e-mails</b> et <b>Réponse/transfert</b>.</li>
+        <li>Coche <b>« Insérer la signature avant le texte cité »</b>, puis <b>Enregistrer les modifications</b> en bas de page.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copiée ✓ Colle-la dans Gmail</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// ===== Équipe : ajouter un membre = une ligne ici + sa photo dans src/equipe/ puis ./rendre.sh =====
+const EQUIPE=[
+  {id:'samuel',nom:'Samuel Journo',poste:'COO & Co-founder',tel:'+33 7 66 78 58 98',mail:'samuel@zivrank.com',linkedin:'https://www.linkedin.com/in/samueljourno9/',rdv:'https://calendly.com/samuel-zivrank/30min',photo:'samuel'},
+  {id:'nouveau',nom:'Prénom Nom',poste:'Poste',tel:'+33 6 00 00 00 00',mail:'prenom@zivrank.com',linkedin:'https://www.linkedin.com/in/',rdv:'',photo:'',sansPhoto:true}
+];
+EQUIPE.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.id==='nouveau'?'Nouveau membre (à remplir)':m.nom;$('membre').appendChild(o)});
+const champs=['nom','poste','tel','mail','site','societe','linkedin','rdv','banniere','cible','base','photo','photoOn'];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// Mémorise les réglages
+const memo=JSON.parse(localStorage.getItem('zr-signature')||'{}');
+if(memo.membre)$('membre').value=memo.membre;
+champs.forEach(k=>{if(k in memo){$(k).type==='checkbox'?$(k).checked=memo[k]:$(k).value=memo[k]}});
+
+function signature(){
+  const v={};champs.forEach(k=>v[k]=$(k).type==='checkbox'?$(k).checked:$(k).value.trim());
+  v.membre=$('membre').value;localStorage.setItem('zr-signature',JSON.stringify(v));
+  let base=v.base||(location.protocol==='https:'?new URL('img/',location.href).href:'img/'); if(!base.endsWith('/'))base+='/';
+  const img=n=>base+n;
+  const photo=/^https?:/.test(v.photo)?v.photo:img('equipe/'+(v.photo||'samuel')+'.png');
+  const telHref='tel:'+v.tel.replace(/[^\d+]/g,'');
+  const siteHref='https://'+v.site.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  const lien='color:#3B3B5C;text-decoration:none';
+  const ico=(n,href,txt,alt)=>`<td style="padding:0 14px 0 0;vertical-align:middle;white-space:nowrap"><a href="${esc(href)}" style="${lien}"><img src="${esc(img(n))}" width="18" height="18" alt="${alt}" style="display:inline-block;vertical-align:middle;border:0;width:18px;height:18px"></a>&nbsp;<a href="${esc(href)}" style="${lien};font-size:13px;vertical-align:middle">${esc(txt)}</a></td>`;
+  const banHref=v.cible==='site'?siteHref:v.rdv;
+  const banAlt=v.banniere==='en'?'Tomorrow, nobody will Google you. They will ask AI. Book a 30-min call':'Demain, on ne vous googlera plus. On demandera à l’IA. Réserver 30 min';
+
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;color:#0A0A28;max-width:520px">
+<tr>${v.photoOn?`
+<td style="padding:0 18px 0 0;vertical-align:middle;width:96px"><a href="${esc(v.linkedin)}" style="text-decoration:none"><img src="${esc(photo)}" width="96" height="96" alt="${esc(v.nom)}" style="display:block;border:0;width:96px;height:96px;border-radius:50%"></a></td>`:''}
+<td style="vertical-align:middle;padding:0">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
+<tr><td style="padding:0;font-size:19px;line-height:23px;font-weight:bold;letter-spacing:-0.3px;color:#0A0A28;white-space:nowrap">${esc(v.nom)}&nbsp;&nbsp;<a href="${esc(v.linkedin)}" style="text-decoration:none"><img src="${esc(img('linkedin.png'))}" width="18" height="18" alt="LinkedIn" style="display:inline-block;vertical-align:-2px;border:0;width:18px;height:18px"></a></td></tr>
+<tr><td style="padding:2px 0 0;font-size:13px;line-height:18px;color:#7C5CFC;font-weight:bold;white-space:nowrap">${esc(v.poste)} <span style="color:#B7B2D6;font-weight:normal">|</span> <a href="${esc(siteHref)}" style="color:#0A0A28;text-decoration:none;font-weight:bold">${esc(v.societe)}</a></td></tr>
+<tr><td style="padding:9px 0 9px"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td width="22" height="3" style="width:22px;height:3px;background:#00C2FF;font-size:0;line-height:0">&nbsp;</td><td width="22" height="3" style="width:22px;height:3px;background:#7C5CFC;font-size:0;line-height:0">&nbsp;</td><td width="22" height="3" style="width:22px;height:3px;background:#FF5CA8;font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>
+<tr><td style="padding:0"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${ico('tel.png',telHref,v.tel,'Téléphone')}${ico('mail.png','mailto:'+v.mail,v.mail,'E-mail')}</tr></table></td></tr>
+<tr><td style="padding:6px 0 0"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${ico('site.png',siteHref,v.site,'Site')}${v.rdv?ico('cal.png',v.rdv,v.banniere==='en'?'Book a call':'Prendre rendez-vous','Rendez-vous'):''}</tr></table></td></tr>
+</table>
+</td>
+</tr>${v.banniere?`
+<tr><td colspan="${v.photoOn?2:1}" style="padding:16px 0 0"><a href="${esc(banHref)}" style="text-decoration:none"><img src="${esc(img('banniere-'+v.banniere+'.png'))}" width="520" height="96" alt="${esc(banAlt)}" style="display:block;border:0;width:520px;max-width:100%;height:auto;border-radius:14px"></a></td></tr>`:''}
+</table>`;
+}
+
+function maj(){
+  const html=signature();
+  $('apercu').innerHTML=html;$('code').value=html;
+  const b=$('base').value.trim()||(location.protocol==='https:'?location.href:'');
+  const e=$('etatBase');
+  if(/^https:\/\//.test(b)){e.className='alerte ok';e.textContent='Images en ligne : la signature est prête à coller dans Gmail.'}
+  else{e.className='alerte';e.innerHTML='Images encore <b>locales</b> : l’aperçu marche ici, mais Gmail n’affichera pas les images tant qu’elles ne sont pas en ligne (adresse https ci-dessus).'}
+}
+champs.forEach(k=>$(k).addEventListener('input',maj));
+$('membre').addEventListener('change',()=>{const m=EQUIPE.find(x=>x.id===$('membre').value);
+  ['nom','poste','tel','mail','linkedin','rdv','photo'].forEach(k=>$(k).value=m[k]);$('photoOn').checked=!m.sansPhoto;maj()});
+maj();
+
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
+$('copier').onclick=async()=>{
+  const html=signature();
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([$('apercu').innerText],{type:'text/plain'})})]);
+  }catch(_){ // repli : sélectionner l’aperçu et copier
+    const r=document.createRange();r.selectNodeContents($('apercu'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  toast(/^https:/.test($('base').value.trim()||location.protocol)?'Copiée ✓ Colle-la dans Gmail':'Copiée, mais les images sont encore locales');
+};
+$('voirHtml').onclick=()=>{const t=$('code');t.style.display=t.style.display==='block'?'none':'block'};
+$('theme').onclick=()=>{document.body.classList.toggle('sombre');$('theme').textContent=document.body.classList.contains('sombre')?'Aperçu en mode clair':'Aperçu en mode sombre'};
+</script>
+</body>
+</html>

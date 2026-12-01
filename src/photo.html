@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:96px;height:96px;overflow:hidden;background:transparent}
+.anneau{position:absolute;left:0;top:0;width:96px;height:96px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#00C2FF,#7C5CFC 55%,#FF5CA8)}
+.blanc{width:100%;height:100%;border-radius:50%;padding:2.5px;background:#fff}
+.rond{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#140c40}
+img{width:106%;height:106%;margin:-3%;object-fit:cover;display:block}
+</style></head><body>
+<div class="anneau"><div class="blanc"><div class="rond"><img id="ph"></div></div></div>
+<script>document.getElementById("ph").src="equipe/"+decodeURIComponent(location.hash.slice(1))</script></body></html>
