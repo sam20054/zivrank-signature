@@ -129,7 +129,7 @@ champs.forEach(k=>{if(k in memo){$(k).type==='checkbox'?$(k).checked=memo[k]:$(k
 function signature(){
   const v={};champs.forEach(k=>v[k]=$(k).type==='checkbox'?$(k).checked:$(k).value.trim());
   v.membre=$('membre').value;localStorage.setItem('zr-signature',JSON.stringify(v));
-  let base=v.base||(location.protocol==='https:'?new URL('img/',location.href).href:'img/'); if(!base.endsWith('/'))base+='/';
+  let base=v.base||'https://sam20054.github.io/zivrank-signature/img/'; // toujours l'adresse en ligne : Gmail ne voit jamais un fichier local if(!base.endsWith('/'))base+='/';
   const img=n=>base+n;
   const drive=v.photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
   const photo=drive?'https://lh3.googleusercontent.com/d/'+drive[1]:/^https?:/.test(v.photo)?v.photo:img('equipe/'+(v.photo||'samuel')+'.png');
@@ -160,7 +160,7 @@ function signature(){
 function maj(){
   const html=signature();
   $('apercu').innerHTML=html;$('code').value=html;
-  const b=$('base').value.trim()||(location.protocol==='https:'?location.href:'');
+  const b=$('base').value.trim()||'https://sam20054.github.io/';
   const e=$('etatBase');
   if(/^https:\/\//.test(b)){e.className='alerte ok';e.textContent='Images en ligne : la signature est prête à coller dans Gmail.'}
   else{e.className='alerte';e.innerHTML='Images encore <b>locales</b> : l’aperçu marche ici, mais Gmail n’affichera pas les images tant qu’elles ne sont pas en ligne (adresse https ci-dessus).'}
@@ -191,7 +191,7 @@ $('copier').onclick=async()=>{
   }catch(_){ // repli : sélectionner l’aperçu et copier
     const r=document.createRange();r.selectNodeContents($('apercu'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
   }
-  toast(/^https:/.test($('base').value.trim()||location.protocol)?'Copiée ✓ Colle-la dans Gmail':'Copiée, mais les images sont encore locales');
+  toast(/^https:/.test($('base').value.trim()||'https:')?'Copiée ✓ Colle-la dans Gmail':'Copiée, mais les images sont encore locales');
 };
 $('voirHtml').onclick=()=>{const t=$('code');t.style.display=t.style.display==='block'?'none':'block'};
 $('theme').onclick=()=>{document.body.classList.toggle('sombre');$('theme').textContent=document.body.classList.contains('sombre')?'Aperçu en mode clair':'Aperçu en mode sombre'};
