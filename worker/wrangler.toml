@@ -1,0 +1,8 @@
+name = "zivrank-signature"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "87fb292bcf154d5f97da80a481bc3256"
