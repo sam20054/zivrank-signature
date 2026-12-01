@@ -18,7 +18,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#A99BFF;ma
 label{display:block;font-size:12px;color:#C9C3F5;margin:12px 0 5px}
 input,select{width:100%;background:rgba(10,10,40,.7);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:9px 11px;font-size:13.5px;font-family:inherit}
 input:focus,select:focus{outline:none;border-color:#7C5CFC;box-shadow:0 0 0 3px rgba(124,92,252,.3)}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .coche{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px;color:#E4E0FF}
 .coche input{width:auto}
 .feuille{background:#fff;border-radius:14px;padding:28px 30px 32px;color:#202124}
@@ -38,7 +38,7 @@ button:active{transform:translateY(1px)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#fff;color:#0A0A28;font-weight:600;padding:11px 18px;border-radius:999px;font-size:14px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 textarea{width:100%;height:120px;margin-top:10px;background:#05051a;color:#bfb6ff;border:1px solid rgba(255,255,255,.12);border-radius:10px;font:11px ui-monospace,Menlo,monospace;padding:10px;display:none}
-@media (max-width:900px){.grille{grid-template-columns:1fr;padding:18px}.haut{padding:20px 18px 0;flex-wrap:wrap}.feuille{padding:20px 16px;overflow-x:auto}}
+@media (max-width:900px){.grille{grid-template-columns:minmax(0,1fr);padding:18px}.haut{padding:20px 18px 0;flex-wrap:wrap}.feuille{padding:20px 16px;overflow-x:auto}}
 .sombre .feuille{background:#1f1f1f}
 .sombre .mail-corps,.sombre .mail-tete{color:#e8eaed;border-color:#333}
 </style>
