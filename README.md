@@ -2,7 +2,8 @@
 
 Page en ligne : https://sam20054.github.io/zivrank-signature/
 
-1. Choisir son nom dans « Membre de l'équipe » (ou « Nouveau membre » et tout remplir).
+1. Choisir « Nouveau membre » et tout remplir. Photo : « Choisir ma photo », « Télécharger »,
+   la mettre sur Google Drive partagée « Tous les utilisateurs disposant du lien », coller le lien.
 2. Cliquer sur **Copier la signature**.
 3. Gmail → Paramètres → Général → Signature → coller, choisir la signature par défaut, enregistrer.
 
